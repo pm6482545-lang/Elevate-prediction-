@@ -21,6 +21,28 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#070b19;color:#f3f4f6
 .sk{background:linear-gradient(90deg,#0f1830,#17233f,#0f1830);background-size:200% 100%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200% 0}}
 select.inp option{background:#0b1329}
 .shelf{scrollbar-width:none}.shelf::-webkit-scrollbar{display:none}.aisle{scroll-margin-top:8rem}.more{font-size:.75rem;font-weight:700;color:#f59e0b;white-space:nowrap}
+#shop{background:#f4f6fa;color:#0f1a33}
+#shop .glass{background:#fff;border-color:#e2e7f0}
+#shop .text-gray-300,#shop .text-gray-400{color:#56627a}
+#shop h3.text-white{color:#0f1a33}
+#shop .text-amber-400,#shop .text-amber-300,#shop .more{color:#b45309}
+#shop .inp{background:#fff;color:#0f1a33;border-color:#d5dce8}
+#shop select.inp option{background:#fff}
+#shop .chip,#deptBar .chip{background:#fff;color:#0f1a33;border-color:#d5dce8}
+#shop .chip.on,#deptBar .chip.on{background:#0f1a33;color:#fff;border-color:#0f1a33}
+#deptBar{background:#fff;border-color:#e2e7f0}
+.item{background:#fff;color:#0f1a33;border:1px solid #e2e7f0;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;cursor:pointer}
+.item:hover{border-color:#f59e0b}
+.cover{position:relative;aspect-ratio:3/4;background:#e9edf4;padding:8px}
+.cover img{width:100%;height:100%;object-fit:contain}
+.tag{font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;background:#0f1a33;color:#fff}
+.act{display:block;width:100%;text-align:center;background:#0f1a33;color:#fff;font-size:12px;font-weight:800;padding:11px;border-radius:9px}
+.act:hover{background:#f59e0b;color:#000}
+.cat{scroll-margin-top:8rem;padding-top:2rem}
+.cathead{display:flex;align-items:center;gap:12px;border-bottom:3px solid #0f1a33;padding-bottom:10px;margin-bottom:14px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:768px){.pgrid{grid-template-columns:repeat(3,1fr);gap:18px}}
+@media(min-width:1024px){.pgrid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -36,7 +58,7 @@ select.inp option{background:#0b1329}
 </nav>
 
 <header class="hero">
- <div class="max-w-7xl mx-auto px-4 py-8 md:py-12 text-center">
+ <div class="max-w-7xl mx-auto px-4 py-6 md:py-10 text-center">
   <span class="inline-block text-[11px] font-extrabold tracking-widest text-amber-400 border border-amber-500/40 bg-amber-500/10 px-4 py-1.5 rounded-full mb-5">KENYA'S CBC LEARNING RESOURCES STORE</span>
   <h1 class="text-3xl md:text-6xl font-extrabold leading-tight">Everything you need to <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200">teach, revise &amp; excel</span></h1>
   <p class="text-gray-300 max-w-2xl mx-auto mt-4 text-sm md:text-base">Schemes of work, lesson plans, curriculum designs, exams, prediction papers, textbooks and revision materials. Pay with M-Pesa and download instantly.</p>
@@ -44,17 +66,11 @@ select.inp option{background:#0b1329}
    <a href="#browse" class="btn px-7 py-3.5 rounded-full text-sm">Browse all resources</a>
    <a href="#free" class="px-7 py-3.5 rounded-full text-sm font-bold border border-emerald-400/50 text-emerald-300 hover:bg-emerald-400/10">Free resources</a>
   </div>
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-10 max-w-4xl mx-auto text-xs font-bold">
-   <div class="glass rounded-xl p-3"><i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Instant download</div>
-   <div class="glass rounded-xl p-3"><i class="fa-solid fa-mobile-screen text-emerald-400 mr-1"></i> Pay via M-Pesa</div>
-   <div class="glass rounded-xl p-3"><i class="fa-solid fa-circle-check text-sky-400 mr-1"></i> CBC aligned</div>
-   <div class="glass rounded-xl p-3"><i class="fa-brands fa-whatsapp text-[#25D366] mr-1"></i> WhatsApp support</div>
-  </div>
  </div>
 </header>
 
 <div id="deptBar" class="sticky top-16 z-30 bg-[#0b1329]/95 backdrop-blur border-b border-white/10"><div id="deptChips" class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto"></div></div>
-<main class="max-w-7xl mx-auto px-4 pb-16">
+<div id="shop"><main class="max-w-7xl mx-auto px-4 pb-16">
  <section id="levels" class="pt-6"><h2 class="text-lg md:text-2xl font-extrabold mb-3">Shop by level</h2><div id="levelGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div><h2 class="text-lg md:text-2xl font-extrabold mt-6 mb-3">Popular sections</h2><div id="secGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div></section>
  <div id="aisles"></div>
  <section id="browse" class="py-8">
@@ -63,7 +79,7 @@ select.inp option{background:#0b1329}
   <div class="grid sm:grid-cols-3 gap-3 my-3">
    <select id="fLevel" class="inp"><option value="">All levels</option></select>
    <select id="fGrade" class="inp"><option value="">All grades</option></select>
-   <select id="fSort" class="inp"><option value="mix">Mixed (recommended)</option><option value="new">Newest first</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="pop">Most popular</option></select>
+   <select id="fSort" class="inp"><option value="mix">Recommended</option><option value="new">Newest first</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="pop">Most popular</option></select>
   </div>
   <p id="count" class="text-xs text-gray-400 mb-3"></p>
   <div id="grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5"></div>
@@ -80,7 +96,7 @@ select.inp option{background:#0b1329}
    <div><h3 class="font-bold text-white mb-2">By department</h3><ul class="space-y-1.5"><li><a class="hover:text-amber-400" href="index.html#cat=schemes-of-work">Schemes of Work</a></li><li><a class="hover:text-amber-400" href="index.html#cat=lesson-plans">Lesson Plans</a></li><li><a class="hover:text-amber-400" href="index.html#cat=curriculum-designs">Curriculum Designs</a></li><li><a class="hover:text-amber-400" href="index.html#cat=exams-termly">Termly Exams</a></li><li><a class="hover:text-amber-400" href="index.html#cat=exams-prediction">Prediction Papers</a></li><li><a class="hover:text-amber-400" href="index.html#cat=textbooks">Textbooks</a></li><li><a class="hover:text-amber-400" href="index.html#cat=revision-materials">Revision Materials</a></li><li><a class="hover:text-amber-400" href="index.html#cat=topical-questions">Topical Questions</a></li><li><a class="hover:text-amber-400" href="index.html#cat=notes">Notes</a></li><li><a class="hover:text-amber-400" href="index.html#cat=assessment-tools">Assessment Tools</a></li><li><a class="hover:text-amber-400" href="index.html#cat=professional-docs">Teacher Documents</a></li></ul></div>
    <div><h3 class="font-bold text-white mb-2">Special sections</h3><ul class="space-y-1.5"><li><a class="hover:text-amber-400" href="schemes-of-work-2027.html">Schemes of Work 2027 (All Subjects)</a></li><li><a class="hover:text-amber-400" href="prediction-papers.html">Prediction Papers (KPSEA, KJSEA, KCSE)</a></li><li><a class="hover:text-amber-400" href="teaching.html">Teaching Materials</a></li><li><a class="hover:text-amber-400" href="revision-topical.html">Revision &amp; Topical Questions</a></li><li><a class="hover:text-amber-400" href="grade-10-biology-textbook.html">Grade 10 Biology Textbook</a></li><li><a class="hover:text-amber-400" href="grade-10-mathematics-textbook.html">Grade 10 Mathematics Textbook</a></li><li><a class="hover:text-amber-400" href="grade-11-mathematics-textbook.html">Grade 11 Mathematics Textbook</a></li><li><a class="hover:text-amber-400" href="grade-10-physics-textbook.html">Grade 10 Physics Textbook</a></li><li><a class="hover:text-amber-400" href="grade-11-chemistry-textbook.html">Grade 11 Chemistry Textbook</a></li><li><a class="hover:text-amber-400" href="grade-11-physics-textbook.html">Grade 11 Physics Textbook</a></li></ul></div>
   </div></section>
-</main>
+</main></div>
 
 <footer class="bg-[#050814] border-t border-white/10 py-10 text-sm">
  <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-8">
@@ -93,6 +109,7 @@ select.inp option{background:#0b1329}
 
 <a href="https://wa.me/254746357349" target="_blank" class="fixed bottom-4 right-4 z-30 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-xl"><i class="fa-brands fa-whatsapp"></i></a>
 
+<button id="fab" class="hidden fixed bottom-4 left-4 z-30 btn rounded-full px-5 h-14 text-sm shadow-xl"></button>
 <div id="drawer" class="hidden fixed inset-0 z-50 bg-black/70"><div class="absolute right-0 top-0 h-full w-full max-w-md bg-[#0b1329] p-5 flex flex-col"><div class="flex justify-between items-center mb-4"><h3 class="font-extrabold text-lg">Your cart</h3><button id="drawerX" class="text-2xl text-gray-400">&times;</button></div><div id="cartList" class="flex-1 overflow-y-auto space-y-3"></div><div class="pt-4 border-t border-white/10"><div class="flex justify-between font-extrabold mb-3"><span>Total</span><span id="cartTotal" class="text-amber-400"></span></div><button id="cartPay" class="btn w-full py-3.5 rounded-xl text-sm">CHECKOUT WITH M-PESA</button></div></div></div>
 <div id="modal" class="hidden fixed inset-0 z-50 bg-black/75 overflow-y-auto p-3"><div id="modalBox" class="bg-[#0b1329] border border-white/10 rounded-2xl max-w-3xl mx-auto my-6 relative"></div></div>
 
@@ -104,16 +121,16 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const kes=n=>'KES '+Number(n).toLocaleString('en-KE');
 let P=[],C=[],cart=[],S={cat:'',q:'',level:'',grade:'',sort:'mix',shown:12};
 try{cart=JSON.parse(localStorage.getItem('ekp_cart')||'[]')}catch(e){}
-const saveCart=()=>{try{localStorage.setItem('ekp_cart',JSON.stringify(cart))}catch(e){}const n=$('cartN');n.textContent=cart.length;n.style.display=cart.length?'flex':'none'};
+const saveCart=()=>{try{localStorage.setItem('ekp_cart',JSON.stringify(cart))}catch(e){}const n=$('cartN');n.textContent=cart.length;n.style.display=cart.length?'flex':'none';const f=$('fab'),t=cart.map(byId).filter(Boolean).reduce((a,p)=>a+Number(p.price),0);f.classList.toggle('hidden',!cart.length);f.textContent='View cart ('+cart.length+') '+kes(t)};
 const byId=id=>P.find(p=>p.id===id),catName=id=>C.find(c=>c.id===id)?.name||'';
 const free=p=>Number(p.price)===0,off=p=>p.original_price&&p.original_price>p.price?Math.round(100-p.price/p.original_price*100):0;
 
-function card(p){return `<div class="pc glass rounded-2xl overflow-hidden flex flex-col cursor-pointer" data-open="${p.id}">
-<div class="relative bg-white/5 aspect-[3/4]"><img src="${esc(p.cover_url)}" alt="${esc(p.title)}" loading="lazy" class="w-full h-full object-cover" onerror="this.src='logo.png';this.className='w-full h-full object-contain p-8'">
-<div class="absolute top-2 left-2 flex flex-col gap-1">${free(p)?'<span class="bg-emerald-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded">FREE</span>':''}${off(p)?`<span class="bg-red-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">-${off(p)}%</span>`:''}${p.is_bestseller?'<span class="bg-amber-400 text-black text-[10px] font-extrabold px-2 py-0.5 rounded">BESTSELLER</span>':''}${isNew(p)?'<span class="bg-sky-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">NEW</span>':''}</div></div>
-<div class="p-3 flex-1 flex flex-col"><p class="text-[10px] font-bold text-amber-400 uppercase">${esc(catName(p.category_id))}</p><h3 class="font-bold text-[13px] leading-snug mt-1 line-clamp-2">${esc(p.title)}</h3><p class="text-[11px] text-gray-400 mt-1">${esc([p.grade,p.subject,p.term].filter(Boolean).join(' · '))}</p>
-<div class="mt-auto pt-3 flex items-center justify-between gap-2"><div><b class="${free(p)?'text-emerald-400':'text-white'}">${free(p)?'FREE':kes(p.price)}</b>${off(p)?`<span class="block text-[10px] text-gray-500 line-through">${kes(p.original_price)}</span>`:''}</div>
-${free(p)?`<a href="/api/download?free=${p.id}" data-stop class="btn text-[11px] px-3 py-2 rounded-lg">Get</a>`:`<button data-add="${p.id}" class="btn text-[11px] px-3 py-2 rounded-lg"><i class="fa-solid fa-cart-plus"></i></button>`}</div></div></div>`}
+function card(p){return `<article class="item" data-open="${p.id}">
+<div class="cover"><img src="${esc(p.cover_url)}" alt="${esc(p.title)}" loading="lazy" onerror="this.src='logo.png'">
+<div class="absolute top-2 left-2 flex flex-col items-start gap-1">${free(p)?'<span class="tag" style="background:#047857">Free</span>':''}${off(p)?`<span class="tag" style="background:#dc2626">-${off(p)}%</span>`:''}${p.is_bestseller?'<span class="tag">Bestseller</span>':''}${isNew(p)?'<span class="tag" style="background:#0369a1">New</span>':''}</div></div>
+<div class="p-3 flex-1 flex flex-col text-center"><h3 class="font-bold text-[13px] leading-snug line-clamp-3">${esc(p.title)}</h3><p class="text-[11px] mt-1" style="color:#56627a">${esc([p.grade,p.subject,p.term].filter(Boolean).join(', ')||catName(p.category_id))}</p>
+<div class="mt-auto pt-2"><p class="font-extrabold mb-2">${free(p)?'Free':kes(p.price)}${off(p)?` <s class="text-[11px] font-medium text-gray-500">${kes(p.original_price)}</s>`:''}</p>
+${free(p)?`<a href="/api/download?free=${p.id}" data-stop class="act">Download free</a>`:`<button data-add="${p.id}" class="act">${cart.includes(p.id)?'Added to cart ✓':'Add to cart'}</button>`}</div></div></article>`}
 
 const CAT_PAGE={'schemes-of-work':'schemes-of-work-2027.html','exams-prediction':'prediction-papers.html'};
 const LV=[['Pre-Primary & Lower Primary','lower-primary.html',['Pre-Primary','Lower Primary'],'fa-solid fa-shapes','PP1 to Grade 3'],['Upper Primary','upper-primary.html',['Upper Primary'],'fa-solid fa-book-open','Grade 4 to 6'],['Junior School','junior-school.html',['Junior School'],'fa-solid fa-flask','Grade 7 to 9'],['Senior School','senior-school.html',['Senior School'],'fa-solid fa-graduation-cap','Grade 10 to 12']];
@@ -123,8 +140,10 @@ const isNew=p=>Date.now()-new Date(p.created_at)<14*864e5;
 const balanced=(l,per,lim)=>{const n={},o=[];for(const p of l){n[p.category_id]=(n[p.category_id]||0)+1;if(n[p.category_id]<=per)o.push(p);if(o.length>=lim)break}return o};
 const spread=(L,n)=>{const g={};L.forEach(p=>(g[p.subject||'']=g[p.subject||'']||[]).push(p));const ks=Object.keys(g),o=[];for(let i=0;o.length<n&&i<80;i++)ks.forEach(k=>{if(g[k][i]&&o.length<n)o.push(g[k][i])});return o};
 const mix=l=>{const g={};l.forEach(p=>(g[p.category_id]=g[p.category_id]||[]).push(p));const ks=Object.keys(g),o=[];for(let i=0;o.length<l.length;i++)ks.forEach(k=>{if(g[k][i])o.push(g[k][i])});return o};
-function shelf(id,title,icon,sub,list,more){if(!list.length)return'';return `<section id="${id}" class="aisle py-4"><div class="flex items-end justify-between gap-3 mb-3"><div><h2 class="text-lg md:text-2xl font-extrabold"><i class="${icon} text-amber-400 mr-2"></i>${title}</h2>${sub?`<p class="text-[11px] text-gray-400 mt-0.5">${sub}</p>`:''}</div>${more||''}</div><div class="relative"><div class="shelf flex gap-3 overflow-x-auto snap-x snap-mandatory pb-3">${list.map(p=>`<div class="w-40 sm:w-44 md:w-48 shrink-0 snap-start">${card(p)}</div>`).join('')}</div><button data-scroll="-1" aria-label="Previous" class="hidden md:flex absolute left-0 top-1/3 -translate-x-3 w-9 h-9 rounded-full bg-black/70 border border-white/20 items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button><button data-scroll="1" aria-label="Next" class="hidden md:flex absolute right-0 top-1/3 translate-x-3 w-9 h-9 rounded-full bg-black/70 border border-white/20 items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button></div></section>`}
-const tile=(n,u,ic,sub,cnt)=>`<a href="${u}" class="pc glass rounded-2xl p-4 flex items-center gap-3"><span class="w-11 h-11 shrink-0 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg"><i class="${ic}"></i></span><span class="min-w-0"><b class="block text-sm leading-tight">${esc(n)}</b>${sub?`<span class="block text-[11px] text-gray-400">${sub}</span>`:''}<span class="text-[10px] text-amber-300 font-bold">${cnt} item${cnt===1?'':'s'}</span></span></a>`;
+const OPEN=new Set();
+const byGrade=l=>[...l].sort((a,b)=>String(a.grade||'~').localeCompare(String(b.grade||'~'),undefined,{numeric:true})||String(a.subject||'').localeCompare(String(b.subject||'')));
+function shelf(id,title,icon,sub,list,total){if(!list.length)return'';return `<section id="${id}" class="cat"><div class="cathead"><i class="${icon} text-xl text-amber-400"></i><div class="flex-1 min-w-0"><h2 class="text-lg md:text-2xl font-extrabold">${title}</h2>${sub?`<p class="text-[11px] text-gray-400">${sub}</p>`:''}</div>${total?`<span class="chip">${total} item${total===1?'':'s'}</span>`:''}</div><div class="pgrid">${list.map(card).join('')}</div></section>`}
+const tile=(n,u,ic,sub,cnt)=>`<a href="${u}" class="glass rounded-2xl p-3 flex items-center gap-3"><i class="${ic} text-lg text-amber-400 w-7 text-center"></i><span class="min-w-0"><b class="block text-sm leading-tight">${esc(n)}</b><span class="block text-[11px] text-gray-400">${sub?sub+', ':''}${cnt} item${cnt===1?'':'s'}</span></span></a>`;
 function clearF(){S.q='';S.cat='';S.level='';S.grade='';S.shown=12;$('q').value=''}
 
 function render(){
@@ -135,17 +154,20 @@ function render(){
  if(!filt){
   $('levelGrid').innerHTML=LV.map(v=>tile(v[0],v[1],v[3],v[4],P.filter(p=>v[2].includes(p.level)).length)).join('');
   $('secGrid').innerHTML=SC.map(v=>tile(v[0],v[1],v[2],'',P.filter(p=>v[3].includes(cslug(p))).length)).join('');
-  let h=shelf('new','Fresh on the shelf','fa-solid fa-sparkles','Newest uploads from every department',balanced(P,2,12))+shelf('featured','Featured','fa-solid fa-star','',balanced(P.filter(p=>p.is_featured),3,12))+shelf('best','Best sellers','fa-solid fa-fire','',balanced(P.filter(p=>p.is_bestseller),3,12))+shelf('free','Free resources','fa-solid fa-gift','Download instantly, no payment needed',balanced(P.filter(free),3,12));
-  C.forEach((c,i)=>{const L=P.filter(p=>p.category_id===c.id);if(!L.length)return;
-   const more=CAT_PAGE[c.slug]?`<a href="${CAT_PAGE[c.slug]}" class="more">View all ${L.length} &rarr;</a>`:(L.length>12?`<button data-cat="${c.id}" class="more">View all ${L.length} &rarr;</button>`:'');
-   h+=shelf('aisle-'+c.slug,esc(c.name),c.icon||'fa-solid fa-book',`AISLE ${String(i+1).padStart(2,'0')} &middot; ${esc(c.tagline||'')}`,spread(L,12),more)});
+  let h=`<section class="pt-6"><h2 class="text-lg md:text-2xl font-extrabold mb-3">Shop by category</h2><div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${have.map(c=>tile(c.name,'#aisle-'+esc(c.slug),c.icon||'fa-solid fa-book','',P.filter(p=>p.category_id===c.id).length)).join('')}</div></section>`;
+  h+=shelf('new','New arrivals','fa-solid fa-star','Latest uploads',balanced(P,1,4));
+  have.forEach(c=>{const L=P.filter(p=>p.category_id===c.id),all=OPEN.has(c.id);
+   let x=shelf('aisle-'+c.slug,esc(c.name),c.icon||'fa-solid fa-book',esc(c.tagline||''),all?byGrade(L):spread(L,6),L.length);
+   if(L.length>6)x=x.replace(/<\/section>$/,`<button data-all="${c.id}" class="chip w-full mt-4 !py-3">${all?'Show fewer':'Show all '+L.length+' in '+esc(c.name)}</button></section>`);
+   h+=x});
+  h+=shelf('free','Free resources','fa-solid fa-gift','No payment needed',P.filter(free).slice(0,8));
   $('aisles').innerHTML=h;
  }
  $('catChips').innerHTML=`<button class="chip ${!S.cat?'on':''}" data-cat="">All</button>`+C.map(c=>`<button class="chip ${S.cat===c.id?'on':''}" data-cat="${c.id}">${esc(c.name)}</button>`).join('');
  const lv=[...new Set(P.map(p=>p.level).filter(Boolean))];$('fLevel').innerHTML='<option value="">All levels</option>'+lv.map(l=>`<option ${S.level===l?'selected':''}>${esc(l)}</option>`).join('');
  const gr=[...new Set(P.filter(p=>!S.level||p.level===S.level).map(p=>p.grade).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('fGrade').innerHTML='<option value="">All grades</option>'+gr.map(g=>`<option ${S.grade===g?'selected':''}>${esc(g)}</option>`).join('');
  let l=P.filter(p=>(!S.cat||p.category_id===S.cat)&&(!S.level||p.level===S.level)&&(!S.grade||p.grade===S.grade)&&(!S.q||[p.title,p.subject,p.grade,p.exam_type,p.short_desc,catName(p.category_id)].join(' ').toLowerCase().includes(S.q)));
- if(S.sort==='mix'&&!S.cat)l=mix(l);
+ if(S.sort==='mix')l=S.cat?byGrade(l):mix(l);
  const so={pl:(a,b)=>a.price-b.price,ph:(a,b)=>b.price-a.price,pop:(a,b)=>(b.sales_count+b.download_count)-(a.sales_count+a.download_count)}[S.sort];if(so)l=[...l].sort(so);
  $('browseTitle').textContent=filt?'Results':'All resources';
  $('count').textContent=l.length+' resource'+(l.length===1?'':'s');
@@ -189,15 +211,17 @@ function fail(m){$('co').innerHTML=`<div class="text-center py-6"><i class="fa-s
 document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-stop]'))return e.stopPropagation();
  let b;
- if(b=t.closest('[data-add]')){e.stopPropagation();const id=b.dataset.add;if(!cart.includes(id))cart.push(id);saveCart();renderCart();b.innerHTML='<i class="fa-solid fa-check"></i>';return}
+ if(b=t.closest('[data-all]')){const id=b.dataset.all,sec=b.closest('section').id,was=OPEN.delete(id);if(!was)OPEN.add(id);render();if(was)$(sec).scrollIntoView();return}
+ if(b=t.closest('[data-add]')){e.stopPropagation();const id=b.dataset.add;if(!cart.includes(id))cart.push(id);saveCart();renderCart();b.textContent='Added to cart ✓';return}
  if(b=t.closest('[data-buy]'))return checkout([b.dataset.buy]);
- if(b=t.closest('[data-rm]')){cart=cart.filter(x=>x!==b.dataset.rm);saveCart();return renderCart()}
+ if(b=t.closest('[data-rm]')){cart=cart.filter(x=>x!==b.dataset.rm);saveCart();renderCart();return render()}
  if(t.closest('[data-close]')||t.id==='modal')return $('modal').classList.add('hidden');
  if(b=t.closest('[data-cat]')){S.cat=b.dataset.cat;S.shown=12;render();return $('browse').scrollIntoView({behavior:'smooth'})}
  if(b=t.closest('[data-aisle]')){clearF();render();return setTimeout(()=>{const el=$(b.dataset.aisle);if(el)el.scrollIntoView({behavior:'smooth'})},60)}
  if(t.closest('[data-home]')){clearF();render();return scrollTo({top:0,behavior:'smooth'})}
  if(b=t.closest('[data-scroll]'))return b.closest('.relative').querySelector('.shelf').scrollBy({left:b.dataset.scroll*320,behavior:'smooth'})
  if(b=t.closest('[data-open]'))return openProduct(b.dataset.open)});
+$('fab').onclick=()=>$('cartBtn').click();
 $('cartBtn').onclick=()=>{renderCart();$('drawer').classList.remove('hidden')};$('drawerX').onclick=()=>$('drawer').classList.add('hidden');$('drawer').onclick=e=>{if(e.target.id==='drawer')$('drawer').classList.add('hidden')};
 $('cartPay').onclick=()=>checkout(cart);
 $('q').oninput=e=>{S.q=e.target.value.trim().toLowerCase();S.shown=12;render();if(S.q)$('browse').scrollIntoView({behavior:'smooth'})};
